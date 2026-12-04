@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEW LIFE | Best Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #030712;
+      font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+      padding: 18px;
+      color: #ffffff;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background:
+        radial-gradient(circle at 24% 26%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 78% 24%, rgba(37, 99, 235, 0.25) 0%, transparent 48%),
+        radial-gradient(circle at 50% 105%, rgba(217, 155, 67, 0.36) 0%, rgba(120, 80, 32, 0.14) 36%, transparent 65%),
+        linear-gradient(180deg, #040916 0%, #071329 52%, #0a1426 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 36px 24px 32px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Ambient Wave Lines & Gold Dust */
+    .bg-waves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .gold-glow {
+      position: absolute;
+      bottom: -40px;
+      left: -10%;
+      width: 120%;
+      height: 180px;
+      background: radial-gradient(ellipse at center, rgba(245, 194, 107, 0.28) 0%, rgba(180, 120, 45, 0.08) 50%, transparent 75%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .particles {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 18% 82%, #fde68a, transparent),
+        radial-gradient(2px 2px at 32% 88%, #fbbf24, transparent),
+        radial-gradient(1.5px 1.5px at 48% 84%, #fef3c7, transparent),
+        radial-gradient(2px 2px at 66% 90%, #f59e0b, transparent),
+        radial-gradient(1.5px 1.5px at 82% 80%, #fde68a, transparent),
+        radial-gradient(1.2px 1.2px at 25% 18%, #bae6fd, transparent),
+        radial-gradient(1.2px 1.2px at 74% 15%, #e0f2fe, transparent),
+        radial-gradient(1.5px 1.5px at 55% 94%, #fcd34d, transparent),
+        radial-gradient(1.5px 1.5px at 12% 92%, #fbbf24, transparent),
+        radial-gradient(1.5px 1.5px at 88% 91%, #fef08a, transparent);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Custom Wave Wreath + NEW LIFE Logo */
+    .logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .logo-svg {
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.35));
+    }
+
+    .follow-script {
+      font-family: "Great Vibes", cursive;
+      font-size: 44px;
+      font-weight: 400;
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      display: inline-block;
+      filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.25));
+    }
+
+    /* Pill Buttons matching Dark Blue & Gold Luminous Theme */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(15, 29, 58, 0.85) 0%, rgba(9, 18, 38, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 7px 9px;
+      border: 1.5px solid rgba(253, 230, 138, 0.45);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.45),
+        inset 0 0 14px rgba(56, 189, 248, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px) scale(1.015);
+      border-color: #fde68a;
+      box-shadow:
+        0 12px 26px rgba(56, 189, 248, 0.25),
+        0 0 16px rgba(251, 191, 36, 0.25);
+    }
+
+    .pill:active {
+      transform: scale(0.99);
+    }
+
+    .pill-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+    }
+
+    .divider {
+      width: 1.5px;
+      height: 24px;
+      background: linear-gradient(180deg, transparent, rgba(253, 230, 138, 0.65), transparent);
+      flex-shrink: 0;
+    }
+
+    .platform-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+    }
+
+    .arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #fde68a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #060d1f;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Footer */
+    .footer-connected {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      color: #e2e8f0;
+    }
+
+    .footer-connected::before,
+    .footer-connected::after {
+      content: "";
+      flex: 1;
+      max-width: 66px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+    }
+
+    .heart-line {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .heart-line span {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <!-- Decorative Blue Wave Mesh -->
+    <svg class="bg-waves" viewBox="0 0 460 680" fill="none" preserveAspectRatio="none">
+      <path d="M-40 240 C90 210, 210 290, 490 120" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.45" />
+      <path d="M-40 252 C95 222, 215 302, 490 135" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.38" />
+      <path d="M-40 264 C100 234, 220 314, 490 150" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.3" />
+      <path d="M-40 276 C105 246, 225 326, 490 165" stroke="#60a5fa" stroke-width="0.7" stroke-opacity="0.25" />
+      <path d="M-40 288 C110 258, 230 338, 490 180" stroke="#60a5fa" stroke-width="0.6" stroke-opacity="0.2" />
+      <!-- Horizontal Lens Flare -->
+      <ellipse cx="145" cy="145" rx="135" ry="2.2" fill="#7dd3fc" fill-opacity="0.45" />
+      <ellipse cx="145" cy="242" rx="125" ry="2" fill="#fcd34d" fill-opacity="0.35" />
+    </svg>
+
+    <div class="gold-glow"></div>
+    <div class="particles"></div>
+
+    <div class="content">
+      <!-- NEW LIFE BEST PRODUCTION Logo -->
+      <div class="logo-section">
+        <svg class="logo-svg" viewBox="0 0 420 185" aria-label="New Life Best Production Logo">
+          <defs>
+            <linearGradient id="wreathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="60%" stop-color="#f8fafc" />
+              <stop offset="100%" stop-color="#fde68a" />
+            </linearGradient>
+          </defs>
+
+          <!-- Decorative Scalloped Line-Art Emblem -->
+          <g transform="translate(105, 92)" fill="none" stroke="url(#wreathGrad)" stroke-width="1.35">
+            <path d="M0,-74 C14,-74 22,-54 36,-54 C50,-54 54,-34 66,-24 C76,-14 64,2 72,14 C80,26 60,38 56,52 C52,66 32,58 20,68 C8,78 -8,78 -20,68 C-32,58 -52,66 -56,52 C-60,38 -80,26 -72,14 C-64,2 -76,-14 -66,-24 C-54,-34 -50,-54 -36,-54 C-22,-54 -14,-74 0,-74 Z" />
+            <path d="M0,-67 C12,-67 19,-49 32,-49 C45,-49 48,-31 59,-22 C68,-13 58,2 65,13 C72,24 54,34 50,47 C46,59 29,52 18,61 C7,70 -7,70 -18,61 C-29,52 -46,59 -50,47 C-54,34 -72,24 -65,13 C-58,2 -68,-13 -59,-22 C-48,-31 -45,-49 -32,-49 C-19,-49 -12,-67 0,-67 Z" opacity="0.85" />
+            <path d="M0,-60 C10,-60 17,-44 28,-44 C40,-44 43,-28 52,-19 C60,-11 51,2 58,11 C64,21 48,30 44,42 C41,53 26,46 16,54 C6,62 -6,62 -16,54 C-26,46 -41,53 -44,42 C-48,30 -64,21 -58,11 C-51,2 -60,-11 -52,-19 C-43,-28 -40,-44 -28,-44 C-17,-44 -10,-60 0,-60 Z" opacity="0.7" />
+            <path d="M0,-53 C9,-53 15,-39 25,-39 C35,-39 38,-24 46,-17 C53,-10 45,2 51,10 C56,18 42,27 39,37 C36,46 23,41 14,48 C5,55 -5,55 -14,48 C-23,41 -36,46 -39,37 C-42,27 -56,18 -51,10 C-45,2 -53,-10 -46,-17 C-38,-24 -35,-39 -25,-39 C-15,-39 -9,-53 0,-53 Z" opacity="0.55" />
+          </g>
+
+          <!-- Bold N inside Emblem -->
+          <text x="64" y="116" font-family="Montserrat, sans-serif" font-weight="900" font-size="74" fill="#071329" stroke="#ffffff" stroke-width="4.5" paint-order="stroke">N</text>
+
+          <!-- EW LIFE Text -->
+          <text x="128" y="116" font-family="Montserrat, sans-serif" font-weight="900" font-size="45" fill="#ffffff" stroke="#071329" stroke-width="5" paint-order="stroke" letter-spacing="1">EW</text>
+          <text x="228" y="116" font-family="Montserrat, sans-serif" font-weight="900" font-size="47" fill="#ffffff" letter-spacing="1.5">LIFE</text>
+
+          <!-- BEST PRODUCTION Subtitle -->
+          <text x="218" y="137" font-family="Montserrat, sans-serif" font-weight="700" font-size="11.5" fill="#e2e8f0" letter-spacing="4.8">BEST PRODUCTION</text>
+        </svg>
+      </div>
+
+      <div class="follow-script">Follow Us</div>
+
+      <div class="buttons">
+        <!-- Instagram -->
+        <a class="pill" href="https://www.instagram.com/new__live_company?evlk=MTdjMGxnejQ3cTJmdA==" target="_blank" rel="noopener noreferrer">
+          <div class="pill-left">
+            <div class="icon-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#feda75" />
+                    <stop offset="25%" stop-color="#fa7e1e" />
+                    <stop offset="50%" stop-color="#d62976" />
+                    <stop offset="75%" stop-color="#962fbf" />
+                    <stop offset="100%" stop-color="#4f5bd5" />
+                  </linearGradient>
+                </defs>
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="url(#igGrad)" stroke-width="2.4" />
+                <circle cx="12" cy="12" r="4.3" stroke="url(#igGrad)" stroke-width="2.4" />
+                <circle cx="17.3" cy="6.7" r="1.4" fill="url(#igGrad)" />
+              </svg>
+            </div>
+            <span class="divider"></span>
+            <span class="platform-name">Instagram</span>
+          </div>
+          <span class="arrow-btn">&rsaquo;</span>
+        </a>
+
+        <!-- TikTok -->
+        <a class="pill" href="https://www.tiktok.com/@new_life_company" target="_blank" rel="noopener noreferrer">
+          <div class="pill-left">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#111111">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+            </div>
+            <span class="divider"></span>
+            <span class="platform-name">TikTok</span>
+          </div>
+          <span class="arrow-btn">&rsaquo;</span>
+        </a>
+
+        <!-- Snapchat -->
+        <a class="pill" href="https://snapchat.com/t/IOtXer6d" target="_blank" rel="noopener noreferrer">
+          <div class="pill-left">
+            <div class="icon-circle" style="background: #fffc00;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M12 2.5c-2.8 0-4.9 2-4.9 4.8 0 .7.1 1.4.3 2-.3.2-.6.3-1 .3-.4 0-.8.3-.9.6-.1.4.2.9.6 1.1.5.2 1 .4 1.1.8.1.4-.2 1-.8 1.8-1 1.2-2.2 1.9-3.3 2.2-.4.1-.6.4-.5.8.1.4.4.6.8.7 1.1.2 2 .4 2.4.9.3.3.4.7.5 1.1.2.4.5.5 1 .4.6-.1 1.3-.2 2.1 0 .8.2 1.7.6 2.8.6s2-.4 2.8-.6c.8-.2 1.5-.1 2.1 0 .5.1.8 0 1-.4.2-.4.3-.8.5-1.1.4-.5 1.3-.7 2.4-.9.4-.1.7-.3.8-.7.1-.4-.1-.7-.5-.8-1.1-.3-2.3-1-3.3-2.2-.6-.8-.9-1.4-.8-1.8.1-.4.6-.6 1.1-.8.4-.2.7-.7.6-1.1-.1-.3-.5-.6-.9-.6-.4 0-.7-.1-1-.3.2-.6.3-1.3.3-2 0-2.8-2.1-4.8-4.9-4.8z" />
+              </svg>
+            </div>
+            <span class="divider"></span>
+            <span class="platform-name">Snapchat</span>
+          </div>
+          <span class="arrow-btn">&rsaquo;</span>
+        </a>
+      </div>
+
+      <div class="footer-connected">STAY CONNECTED</div>
+      <div class="heart-line">
+        <span></span>
+        <svg width="20" height="18" viewBox="0 0 24 22" fill="none" stroke="#fbbf24" stroke-width="2.2">
+          <path d="M12 20.5C12 20.5 2.5 14.3 2.5 7.4C2.5 4.6 4.7 2.5 7.3 2.5C9.1 2.5 10.8 3.4 12 5C13.2 3.4 14.9 2.5 16.7 2.5C19.3 2.5 21.5 4.6 21.5 7.4C21.5 14.3 12 20.5 12 20.5Z" />
+        </svg>
+        <span></span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
